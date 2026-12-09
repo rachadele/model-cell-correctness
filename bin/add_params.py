@@ -30,7 +30,7 @@ def parse_arguments():
     parser.add_argument('--ref_obs', type=str, default="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/mus_musculus/sample/SCT/ref_50_query_null_cutoff_0_refsplit_dataset_id/refs")
     parser.add_argument('--subsample', type=int, default=100, help="Number of cells to subsample from each query dataset")
     parser.add_argument('--ref_keys', type=str, nargs="+", help="Reference keys to map", default=["subclass", "class","family","global"])
-    parser.add_argument('--mapping_file', type=str, help="Path to the cell type hierarchy file", default="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/census_map_mouse_author.tsv")
+    parser.add_argument('--mapping_file', type=str, help="Path to the cell type hierarchy file", default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_mouse_author.tsv")
     # deal with jupyter kernel arguments
     if __name__ == "__main__":
         known_args, _ = parser.parse_known_args()

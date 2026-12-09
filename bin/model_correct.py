@@ -15,7 +15,7 @@ from pymer4.models import Lmer
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Correct model predictions based on reference keys and mapping file.")
     parser.add_argument('--predicted_meta', type=str, help="Path to the predicted metadata file", default="/space/grp/rschwartz/rschwartz/model_cell_correctness/work/5a/0c743fb7e8606b0439689f4a940e57/Immune_predicted_meta_subset.tsv")
-    parser.add_argument('--mapping_file', type=str, help="Path to the cell type hierarchy file", default="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/census_map_human.tsv")
+    parser.add_argument('--mapping_file', type=str, help="Path to the cell type hierarchy file", default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_human.tsv")
     parser.add_argument('--ref_keys', type=str, nargs="+", help="Reference keys to map", default=["subclass", "class", "family"])
     parser.add_argument('--cell_type', type=str, help="Cell type to analyze", default="Immune")
     if __name__ == "__main__":
