@@ -86,6 +86,24 @@ process model_correct {
     """
 }
 
+process per_study_effects {
+    conda '/home/rschwartz/anaconda3/envs/scanpyenv'
+    publishDir "${params.outdir}/per_study_effects", mode: 'copy'
+
+    input:
+    path predicted_meta_combined
+
+    output:
+    path "**png", emit: forests
+    path "**.tsv", emit: per_study_tsvs
+
+    script:
+    """
+    python $projectDir/bin/per_study_effects.py --predicted_meta ${predicted_meta_combined} \\
+                                                --ref_keys ${params.ref_keys.join(' ')}
+    """
+}
+
 process split_by_label {
     conda '/home/rschwartz/anaconda3/envs/scanpyenv'
     publishDir "${params.outdir}/split_by_label", mode: 'copy'
@@ -168,6 +186,8 @@ workflow {
 	predicted_meta_combined = aggregateResults.out.aggregated_results
 
     model_correct(predicted_meta_combined)
+
+    per_study_effects(predicted_meta_combined)
 
     split_by_label(predicted_meta_combined)
 
