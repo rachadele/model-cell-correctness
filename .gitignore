@@ -5,3 +5,8 @@
 .nextflow.log*
 *pycache*
 work/
+
+# local outputs and agent files (2026-12-09)
+2024-07-01/
+.claude/
+CLAUDE.md
