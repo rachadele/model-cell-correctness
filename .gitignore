@@ -10,3 +10,7 @@ work/
 2024-07-01/
 .claude/
 CLAUDE.md
+
+# MultiQC run reports (sample names): never commit (2026-12-09)
+multiqc_report*.html
+**/multiqc/
